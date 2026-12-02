@@ -14,9 +14,6 @@ data/kubectl/*
 data/certs/*
 !data/certs/.gitkeep
 
-# MySQL database files
-data/mysqldb/mysqldb_volume/*
-
 # MongoDB data files
 data/mongodb/*
 

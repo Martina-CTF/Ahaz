@@ -39,7 +39,6 @@ logger = logging.getLogger()
 
 # Set kubernetes client logging level to INFO to reduce verbosity
 logging.getLogger("kubernetes").setLevel(logging.INFO)
-logging.getLogger("mysql").setLevel(logging.INFO)
 
 
 @app.route("/ping", methods=["GET"])
