@@ -10,10 +10,6 @@ build/
 data/kubectl/*
 !data/kubectl/config.example.yml
 
-# OpenVPN certificates
-data/certs/*
-!data/certs/.gitkeep
-
 # MongoDB data files
 data/mongodb/*
 

@@ -20,7 +20,7 @@ RUN apk add --no-cache \
     tini
 
 # Kube config should be mounted on image start
-ENV KUBECONFIG=/.kube/config.yml
+ENV KUBECONFIG=/.kube/config
 
 # Copy over project info to set up uv environment
 WORKDIR /app
