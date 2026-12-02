@@ -1,10 +1,10 @@
 import datetime
 import json
 import logging
-import os
 
 import redis.asyncio as aioredis
 
+from ..config import PUBLIC_DOMAINNAME, REDIS_URL
 from ..db.models.certificate import Certificate
 from ..db.operator import get_certificate_by_common_name, insert_certificate
 from .certificates import (
@@ -13,12 +13,8 @@ from .certificates import (
     generate_key,
 )
 
-PUBLIC_DOMAINNAME = os.getenv("PUBLIC_DOMAINNAME", "ahaz.lan")
-CERT_DIR_CONTAINER = os.getenv("CERT_DIR_CONTAINER", "/etc/ahaz/certdir")
-
 logger = logging.getLogger()
 
-REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379")
 redis_client = aioredis.Redis.from_url(REDIS_URL)
 
 

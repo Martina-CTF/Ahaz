@@ -2,7 +2,6 @@
 
 import datetime
 import logging
-import os
 
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes
@@ -10,10 +9,13 @@ from cryptography.hazmat.primitives.asymmetric import ec, ed448, ed25519, rsa
 from cryptography.hazmat.primitives.asymmetric.types import CertificateIssuerPrivateKeyTypes
 from cryptography.x509.oid import ExtendedKeyUsageOID, NameOID
 
-logger = logging.getLogger()
+from ..config import (
+    CRYPTO_CERT_ORGANIZATION as CERT_ORGANIZATION,
+    CRYPTO_HASH_FUNCTION as HASH_FUNCTION,  # SHA-384 by default, widely used in TLS certs
+    CRYPTO_KEY_ALGO as KEY_ALGO,
+)
 
-KEY_ALGO = os.getenv("CRYPTO_KEY_ALGO", "ed25519").lower()  # One of ed25519, rsa, ecdsa
-CERT_ORGANIZATION = os.getenv("CRYPTO_CERT_ORGANIZATION", "Ahaz")
+logger = logging.getLogger()
 
 
 def generate_key() -> CertificateIssuerPrivateKeyTypes:
@@ -26,10 +28,6 @@ def generate_key() -> CertificateIssuerPrivateKeyTypes:
     else:
         logger.error(f"Unsupported KEY_ALGO: {KEY_ALGO}")
         raise ValueError(f"Unsupported KEY_ALGO: {KEY_ALGO}")
-
-
-# SHA-384 is widely used in TLS certs, so it's a sensible default
-HASH_FUNCTION = os.getenv("CRYPTO_HASH_FUNCTION", "sha384").lower()
 
 
 def hash_function(key: CertificateIssuerPrivateKeyTypes) -> hashes.HashAlgorithm | None:

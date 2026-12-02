@@ -1,18 +1,13 @@
 import logging
-from os import getenv
 
 from ahaz_common.task import Task
 from pymongo.errors import DuplicateKeyError
 
+from ..config import TEAM_PORT_RANGE_END, TEAM_PORT_RANGE_START
 from .collections import get_context
 from .models.certificate import Certificate, CertificateDoc, extract_public_cert
 from .models.task import TaskDoc, task_to_task_doc
 from .models.team import Team, TeamDoc
-
-K8S_IP_RANGE = getenv("K8S_IP_RANGE", "10.42.0.0 255.255.0.0")
-
-TEAM_PORT_RANGE_START = int(getenv("TEAM_PORT_RANGE_START", 31000))
-TEAM_PORT_RANGE_END = int(getenv("TEAM_PORT_RANGE_END", 32767))
 
 logger = logging.getLogger()
 

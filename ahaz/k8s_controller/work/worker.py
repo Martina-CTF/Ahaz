@@ -9,12 +9,9 @@ from socket import gethostname
 
 import redis.asyncio as aioredis
 
+from ..config import LOGLEVEL, RECOVERY_INTERVAL, REDIS_URL
 from . import WORK_QUEUE, WorkQueue, tasks
 
-REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379")
-RECOVERY_INTERVAL = int(os.getenv("RECOVERY_INTERVAL", "5"))
-
-LOGLEVEL = os.getenv("LOGLEVEL", "INFO").upper()
 logging.basicConfig(
     level=LOGLEVEL,
     format="[%(asctime)s | %(levelname)s | %(filename)s:%(lineno)d] %(message)s",

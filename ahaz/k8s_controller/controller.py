@@ -56,6 +56,7 @@ from tenacity.retry import retry_base
 from tenacity.stop import stop_base
 from tenacity.wait import wait_base
 
+from .config import K8S_IMAGEPULLSECRET_NAME, K8S_IMAGEPULLSECRET_NAMESPACE, OVPN_IMAGE, OVPN_TAG
 from .crypto.manager import get_ca_pem, get_server_cert, get_server_ovpn_config
 from .db.operator import (
     get_task_definition,
@@ -70,13 +71,6 @@ from .util.misc import str_to_bool
 
 logger = logging.getLogger()
 
-PUBLIC_DOMAINNAME = os.getenv("PUBLIC_DOMAINNAME", "ahaz.lan")
-K8S_IMAGEPULLSECRET_NAMESPACE = os.getenv("K8S_IMAGEPULLSECRET_NAMESPACE", "default")
-K8S_IMAGEPULLSECRET_NAME = os.getenv("K8S_IMAGEPULLSECRET_NAME", "regcred")
-K8S_IP_RANGE = os.getenv("K8S_IP_RANGE")
-CERT_DIR_CONTAINER = os.getenv("CERT_DIR_CONTAINER", "/etc/ahaz/certs/")
-OVPN_IMAGE = os.getenv("OVPN_IMAGE", "lisenet/openvpn")
-OVPN_TAG = os.getenv("OVPN_TAG", "latest")
 
 
 # Quick heuristic to determine if the kube folder has a valid kubeconfig file

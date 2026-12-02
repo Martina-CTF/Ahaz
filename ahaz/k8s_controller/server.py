@@ -13,23 +13,18 @@ from pydantic import ValidationError
 from quart import Quart, Response, make_response, request
 
 from . import controller as k8s
+from .config import LOGLEVEL, PUBLIC_DOMAINNAME, REDIS_URL, WORKER_COUNT
 from .controller import PodInfo
 from .crypto import manager as cert
 from .db import operator as db
 from .db.collections import init_db
 from .work import Work, WorkQueue
 
-CERT_DIR_CONTAINER = os.getenv("CERT_DIR_CONTAINER", "/etc/ahaz/certs/")
-PUBLIC_DOMAINNAME = os.getenv("PUBLIC_DOMAINNAME", "ahaz.lan")
-TEAM_PORT_RANGE_START = int(os.getenv("TEAM_PORT_RANGE_START", 31200))
-
 app = Quart(__name__)
 
-REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379")
 redis_client = aioredis.Redis.from_url(REDIS_URL)
 work_queue = WorkQueue(redis_client)
 
-LOGLEVEL = os.getenv("LOGLEVEL", "INFO").upper()
 logging.basicConfig(
     level=LOGLEVEL,
     format="[%(asctime)s | %(levelname)s | %(filename)s:%(lineno)d] %(message)s",
@@ -176,7 +171,6 @@ async def update_team(id: str):
                     "team_id": id,
                     "port": port,
                     "public_domainname": PUBLIC_DOMAINNAME,
-                    "certdir": CERT_DIR_CONTAINER,
                 },
                 idempotent_on={"team_id": id},
             ),
@@ -562,7 +556,7 @@ async def worker_service(worker_count: int):
 def main():
     Thread(
         target=lambda: asyncio.new_event_loop().run_until_complete(
-            worker_service(int(os.getenv("WORKER_COUNT", 4)))
+            worker_service(WORKER_COUNT)
         ),
         daemon=True,
     ).start()
