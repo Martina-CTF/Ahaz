@@ -6,7 +6,6 @@ description = "Kubernetes controller for Ahaz"
 dependencies = [
     "cryptography>=46.0.3",
     "kubernetes>=34.1.0",
-    "mysql-connector-python>=9.5.0",
     "pyyaml>=6.0.3",
     "requests>=2.32.5",
     "uvicorn>=0.38.0",
