@@ -12,21 +12,38 @@ The following environment variables must be set for Ahaz to function:
 
 - `PUBLIC_DOMAINNAME` (Default: `ahaz.lan`), the domain name through which the Ahaz VPN pods will be addressed with. It should resolve to the server(s) that will host VPN pods.
 - `K8S_IP_RANGE` (Default: `10.42.0.0 255.255.255.0`), an IP+Mask or CIDR string specifying the IP address range used within the cluster. It will be used to generate VPN certificates.
+- `DB_IP` (Default: `None`), IP address at which the database may be accessed.
 
 The following environment variables may be set to customise Ahaz functionality:
-
-- `CERT_DIR_CONTAINER` (Default: `/certdir/`), specified the location of the VPN certificate directory within the container. Should only be changed if the ahaz_data directory mount is modified.
-- `DB_IP` (Default: `10.33.0.3`), IP address at which the database may be accessed.
 - `DB_DBNAME` (Default: `ahaz`), the name of the database to use.
-- `DB_USERNAME` (Default: `dbeaver`), the username for connecting to the database.
-- `DB_PASSWORD` (Default: `dbeaver`), the password for connecting to the database.
-- `REDIS_URL` (Default: `redis://10.33.0.4:6379`), the connection URL for the Redis instance.
+- `DB_USERNAME` (Default: `mongodb`), the username for connecting to the database.
+- `DB_PASSWORD` (Default: `I_LOVE_NOSQL!!!`), the password for connecting to the database.
+- `DB_TLS_ENABLED` (Default: `false`), weather or not the DB has TLS connections enabled.
+- `DB_TLS_INSECURE` (Default: `none`), weather the TLS trusts self signed certs.
+- `DB_TLS_CA_FILE` (Default: `none`), certificate file location
+- `DB_TLS_CLIENT_CERT` (Default: `none`), client cert location
+
+- `REDIS_URL` (Default: `redis://localhost:6379`), the connection URL for the Redis instance.
+- `WORK_QUEUE_KEY` (Default: `work:runnable`)
+- `WORKER_COUNT` (Default: `4`)
+- `WORKER_MAX_ATTEMPTS` (Default: `5`)
+- `WORKER_LEASE_SECONDS`(Default: `30`)
+- `RECOVERY_INTERVAL`(Default: `5`)
+
 - `K8S_IMAGEPULLSECRET_NAME` (Default: `regcred`), the name of the Kubernetes secret used for pulling container images (useful for pulling task images from a private Docker registry).
 - `K8S_IMAGEPULLSECRET_NAMESPACE` (Default: `default`), the namespace where the image pull secret is located.
+
 - `TEAM_PORT_RANGE_START` (Default: `31000`), the starting port number for the range of ports allocated to teams.
-- `LOGLEVEL` (Default: `DEBUG`), sets the logging level for the application.
+- `TEAM_PORT_RANGE_END` (Default: `32767`) , the ending port number allcoated to teams..
+
+- `LOGLEVEL` (Default: `INFO`), sets the logging level for the application.
+
 - `OVPN_IMAGE` (Default: `lisenet/openvpn`), the Docker image to use for OpenVPN pods.
-- `OVPN_TAG` (Default: `2.6.14`), the tag for the OpenVPN Docker image.
+- `OVPN_TAG` (Default: `latest`), the tag for the OpenVPN Docker image.
+
+- `CRYPTO_KEY_ALGO` (Default: `ed25519`), The algorithm used for OVPN key generation - one of `ed25519`, `rsa`, `ecdsa`
+- `CRYPTO_HASH_FUNCTION` (Default: `sha384`), The hashing algorithm to use for VPN connections. One of `sha256`, `sha384`, `sha512`
+- `CRYPTO_CERT_ORGANIZATION` =  (Default: `Ahaz`)
 
 The deployment also necessitates a valid kubectl config file located in `ahaz_data/certs/config.yml`. Alternatively, you may modify the volume mount to mount a valid kubectl config file on `/certdir` on the image.
 
