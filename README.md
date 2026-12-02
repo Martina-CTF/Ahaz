@@ -24,8 +24,6 @@ The following environment variables may be set to customise Ahaz functionality:
 - `K8S_IMAGEPULLSECRET_NAME` (Default: `regcred`), the name of the Kubernetes secret used for pulling container images (useful for pulling task images from a private Docker registry).
 - `K8S_IMAGEPULLSECRET_NAMESPACE` (Default: `default`), the namespace where the image pull secret is located.
 - `TEAM_PORT_RANGE_START` (Default: `31000`), the starting port number for the range of ports allocated to teams.
-- `TEAM_BACKUP_PORT_RANGE_START` (Default: `30500`), the starting port number for the backup port range.
-- `TEAM_BACKUP_PORT_RANGE_END` (Default: `30999`), the ending port number for the backup port range.
 - `LOGLEVEL` (Default: `DEBUG`), sets the logging level for the application.
 - `OVPN_IMAGE` (Default: `lisenet/openvpn`), the Docker image to use for OpenVPN pods.
 - `OVPN_TAG` (Default: `2.6.14`), the tag for the OpenVPN Docker image.
