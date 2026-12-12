@@ -1,31 +1,20 @@
-# REST API
-
-The Ahaz controller is controlled through a REST API, which allows for starting and stopping tasks, creating teams and retrieving VPN configurations.
-
-The REST API endpoints are as follows:
-- `GET /ping` - Health check endpoint.
-- `POST /start_challenge` - Start a challenge/task for a team, accepts a `ChallengeRequest` as the request body.
-- `POST /stop_challenge` - Stop a challenge/task for a team, accepts a `ChallengeRequest` as the request body.
-- `GET /get_challenges` - Retrieves a list of currently available challenges/tasks.
-- `POST /add_user` - Generates a user's VPN configuration in a team, accepts a `UserRequest` as the request body.
-- `GET /get_user` - Retrieves the VPN configuration for a user, accepts `UserRequest` as the request body.
-- `POST /gen_team` - Generates a new team, accepts a `RegisterTeamRequest` as the request body.
-- `POST /autogenerate` - Generate a user's VPN configuration in a team, generating a team if necessary, accepts `UserRequest` as the request body.
-- `POST /regenerate` - Regenerates the user's VPN configuration in a team, accepts `UserRequest` as the request body.
-- `POST /del_team` - Deletes a team and all associated resources, accepts a `TeamRequest` as the request body.
-- `GET /events` - SSE endpoint providing real-time updates on task and team status.
-
-## Request types
-- `ChallengeRequest`
-  - `team_id: str` - The ID of the team.
-  - `challenge_id: str` - The ID of the challenge/task.
-- `UserRequest`
-  - `team_id: str` - The ID of the team.
-  - `user_id: str` - The ID of the user.
-- `RegisterTeamRequest`
-    - `team_id: str` - The ID of the team.
-    - `domain_name: str` - The domain name for the team's VPN.
-    - `port: int` - The port for the team's VPN.
-    - `protocol: str` - The protocol for the team's VPN (e.g., 'udp' or 'tcp').
-- `TeamRequest`
-  - `team_id: str` - The ID of the team. 
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/ping` | `pong` |
+| GET | `/task` | List task definition names |
+| GET | `/task/<id>` | Latest version; 404 if missing |
+| PUT | `/task/<id>` | Body: `Task`. 201 created/changed, 200 identical |
+| DELETE | `/task/<id>` | Deletes latest version; `?all=true` deletes all. 204 |
+| GET | `/team` | List teams |
+| GET | `/team/<id>` | Team incl. port, namespace status |
+| PUT | `/team/<id>` | Create team (reserve port, enqueue setup). 201, or 200 if exists |
+| DELETE | `/team/<id>` | Delete team. 202 |
+| GET | `/team/<id>/namespace` | Pods in namespace; `?show_invisible=true` |
+| PUT | `/team/<team>/namespace/<task>` | Start challenge. 202, or 200 with pods if running |
+| DELETE | `/team/<team>/namespace/<task>` | Stop challenge. 202 |
+| GET | `/team/<id>/user` | Users with `.ovpn` configs |
+| GET | `/team/<id>/user/<user_id>` | One user's `.ovpn` config |
+| PUT | `/team/<id>/user/<user_id>` | Create user / issue cert. 202, or 200 if exists |
+| PATCH | `/team/<id>/user/<user_id>` | `vpn_config` key in body re-issues cert. 202, else 200 |
+| DELETE | `/team/<id>/user/<user_id>` | Delete user cert. 202 |
+| GET | `/events` | SSE stream: pod, cert and work events |

@@ -1,35 +1,26 @@
 import asyncio
 import logging
 from dataclasses import dataclass
-from os import getenv
 
 from pymongo import AsyncMongoClient
 from pymongo.asynchronous.collection import AsyncCollection
 from pymongo.asynchronous.database import AsyncDatabase
 
-from ..util.misc import str_to_bool
+from ..config import (
+    DB_DBNAME,
+    DB_IP,
+    DB_PASSWORD,
+    DB_TLS_CA_FILE,
+    DB_TLS_CLIENT_CERT,
+    DB_TLS_ENABLED,
+    DB_TLS_INSECURE,
+    DB_USERNAME,
+)
 from .models.certificate import CertificateDoc
 from .models.deployment import TaskDeploymentDoc
 from .models.reservations import PortReservationDoc
 from .models.task import TaskDoc
 from .models.team import TeamDoc
-
-DB_IP = getenv("DB_IP", None)
-if DB_IP is None:
-    raise ValueError("DB_IP environment variable is not set")
-DB_DBNAME = getenv("DB_DBNAME", "ahaz")
-DB_USERNAME = getenv("DB_USERNAME", "mongodb")
-DB_PASSWORD = getenv("DB_PASSWORD", "I_LOVE_NOSQL!!!")
-
-DB_TLS_ENABLED = str_to_bool(getenv("DB_TLS_ENABLED", "false"))
-DB_TLS_CA_FILE = getenv("DB_TLS_CA_FILE", None)
-DB_TLS_CLIENT_CERT = getenv("DB_TLS_CLIENT_CERT", None)
-DB_TLS_INSECURE = getenv("DB_TLS_INSECURE", None)
-if DB_TLS_INSECURE is not None:
-    DB_TLS_INSECURE = str_to_bool(DB_TLS_INSECURE)
-
-if DB_TLS_ENABLED and (DB_TLS_CA_FILE is None and bool(DB_TLS_INSECURE) is False):
-    raise ValueError("DB_TLS_ENABLED is true, but no CA file is provided and DB_TLS_INSECURE is false")
 
 # Shut up MongoDB driver logging
 logging.getLogger("pymongo").setLevel(logging.WARNING)

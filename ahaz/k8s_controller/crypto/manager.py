@@ -10,18 +10,11 @@ from k8s_controller.db.operator import (
     get_team,
 )
 
+from ..config import K8S_POD_NETMASK, K8S_POD_NETWORK, PUBLIC_DOMAINNAME
 from ..db.models.certificate import Certificate
 from .pki import generate_ca, mint_certificate
 
 logger = logging.getLogger()
-
-PUBLIC_DOMAINNAME = os.getenv("PUBLIC_DOMAINNAME", "ahaz.lan")
-TEAM_PORT_RANGE_START = int(os.getenv("TEAM_PORT_RANGE_START", "20000"))
-K8S_IP_RANGE = os.getenv("K8S_IP_RANGE", "10.42.0.0/24")
-
-pod_net = K8S_IP_RANGE.split("/")[0]
-pod_mask_int = K8S_IP_RANGE.split("/")[1]
-pod_mask = ".".join([str((0xFFFFFFFF << (32 - int(pod_mask_int)) >> i) & 0xFF) for i in [24, 16, 8, 0]])
 
 
 # Config templates
@@ -124,8 +117,8 @@ async def get_client_ovpn_config(
         cert=client_cert.get_certificate_pem(),
         ca=ca_pem,
         ta=wrap_lines(team.ta_key.hex(), 64),
-        pod_network=pod_net,
-        pod_network_mask=pod_mask,
+        pod_network=K8S_POD_NETWORK,
+        pod_network_mask=K8S_POD_NETMASK,
     )
 
 

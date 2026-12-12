@@ -12,10 +12,8 @@ services:
     ports:
       - "5000:5000"
     volumes:
-      - ./data/certs/:/certdir
       - ./data/kubectl:/.kube/
     environment:
-      CERT_DIR_CONTAINER: "/certdir/"
       DB_IP: "db"
       DB_DBNAME: "ahaz"
       DB_USERNAME: "mongodb"
@@ -31,11 +29,9 @@ services:
       K8S_IMAGEPULLSECRET_NAME: "regcred"
       K8S_IMAGEPULLSECRET_NAMESPACE: "default"
       TEAM_PORT_RANGE_START: 31000
-      TEAM_BACKUP_PORT_RANGE_START: 30500
-      TEAM_BACKUP_PORT_RANGE_END: 30999
       LOGLEVEL: "DEBUG"
       OVPN_IMAGE: "lisenet/openvpn"
-      OVPN_TAG: "2.6.14"
+      OVPN_TAG: "latest"
     networks:
       internal:
       default:

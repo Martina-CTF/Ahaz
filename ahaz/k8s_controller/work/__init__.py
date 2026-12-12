@@ -1,15 +1,16 @@
 import hashlib
 import json
 import logging
-import os
 import uuid
 from datetime import datetime, timezone
 
 import redis.asyncio as aioredis
 
-MAX_ATTEMPTS = int(os.getenv("WORKER_MAX_ATTEMPTS", "5"))
-LEASE_SECONDS = int(os.getenv("WORKER_LEASE_SECONDS", "30"))
-WORK_QUEUE = os.getenv("WORK_QUEUE_KEY", "work:runnable")
+from ..config import (
+    WORK_QUEUE_KEY as WORK_QUEUE,
+    WORKER_LEASE_SECONDS as LEASE_SECONDS,
+    WORKER_MAX_ATTEMPTS as MAX_ATTEMPTS,
+)
 
 logger = logging.getLogger()
 

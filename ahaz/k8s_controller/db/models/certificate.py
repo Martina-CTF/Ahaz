@@ -1,4 +1,3 @@
-import os
 from dataclasses import dataclass
 from datetime import datetime
 from typing import TypedDict
@@ -7,12 +6,7 @@ from cryptography import x509
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.types import CertificateIssuerPrivateKeyTypes
 
-# Used for encrypting the private key at-rest. It's not really equivalent to a real secret store,
-# but at least makes a pure-DB compromise less useful.
-# As if it matters anyways since we can just nuke all the certs and regenerate when it happens.
-KEY_STORAGE_SECRET = os.getenv(
-    "KEY_STORAGE_SECRET", "ifsomeonereadthisanddecidedtouseitonmydbiwouldsurebeinawholelotoftrouble"
-)
+from ...config import KEY_STORAGE_SECRET
 
 
 class CertificateDoc(TypedDict):
